@@ -1,0 +1,23 @@
+{
+  "rules": {
+    "listas": {
+      "$clave": {
+        ".read": true,
+        ".write": "data.child('creada').exists() && newData.child('creada').val() === data.child('creada').val()",
+        "creada": { ".validate": "newData.isBoolean()" },
+        "items": {
+          "$id": {
+            ".validate": "$id.length <= 40 && newData.hasChildren(['text', 'prio', 'done', 'order'])",
+            "text": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200" },
+            "prio": { ".validate": "newData.val() === 1 || newData.val() === 2 || newData.val() === 3" },
+            "done": { ".validate": "newData.isBoolean()" },
+            "order": { ".validate": "newData.isNumber()" },
+            "parent": { ".validate": "newData.isString() && newData.val().length <= 40" },
+            "$otro": { ".validate": false }
+          }
+        },
+        "$otro": { ".validate": false }
+      }
+    }
+  }
+}
